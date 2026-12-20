@@ -15,7 +15,9 @@ class Board extends Component {
         },
         ratio: 1,
         editable: true,
-        duration: 0
+        duration: 0,
+        spacePressed: false,
+        grabbing: false
     }
 
     constructor(props) {
@@ -24,6 +26,14 @@ class Board extends Component {
         this.handleRatio = this.handleRatio.bind(this)
         this.handleDraw = this.handleDraw.bind(this)
         this.handleNoColorClick = this.handleNoColorClick.bind(this)
+        this.handlePanStateChange = this.handlePanStateChange.bind(this)
+    }
+
+    handlePanStateChange({ spacePressed, grabbing }) {
+        this.setState({
+            spacePressed,
+            grabbing
+        })
     }
 
     handleMove(point) {
@@ -98,7 +108,15 @@ class Board extends Component {
                         {t.board.countdown}<span>{this.state.duration}</span> {t.board.seconds}
                     </div>
                 </div>
-                <div style={{cursor: this.state.editable ? 'default' : 'wait'}}>
+                <div
+                    style={{
+                        cursor: this.state.grabbing
+                            ? 'grabbing'
+                            : this.state.spacePressed
+                                ? 'grab'
+                                : (this.state.editable ? 'default' : 'wait')
+                    }}
+                >
                     <Canvas
                         dataSource={dataSource}
                         color={color}
@@ -107,6 +125,7 @@ class Board extends Component {
                         onDraw={this.handleDraw}
                         onNoColorClick={this.handleNoColorClick}
                         onRatio={this.handleRatio}
+                        onPanStateChange={this.handlePanStateChange}
                         editable={this.state.editable}
                     />
                 </div>

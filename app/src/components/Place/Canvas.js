@@ -24,9 +24,12 @@ export default class Canvas extends Component {
     mouseState = {
         grab: false,
         grabPosition: {},
-        move: false,
+        moved: false,
         moveStartPosition: null,
+        panningWithSpace: false
     }
+
+    spacePressed = false
 
     dataSourceRendered = []
 
@@ -37,7 +40,8 @@ export default class Canvas extends Component {
 
         this.handleMouseDown = this.handleMouseDown.bind(this)
         this.handleMouseMove = this.handleMouseMove.bind(this)
-        this.handleMouseUp = this.handleMouseUp.bind(this)
+        this.handleWindowMouseMove = this.handleWindowMouseMove.bind(this)
+        this.handleWindowMouseUp = this.handleWindowMouseUp.bind(this)
         this.handleMouseEnter = this.handleMouseEnter.bind(this)
         this.handleMouseOut = this.handleMouseOut.bind(this)
 
@@ -45,6 +49,9 @@ export default class Canvas extends Component {
         this.handleClick = this.handleClick.bind(this)
 
         this.handleKeyPress = this.handleKeyPress.bind(this)
+        this.handleWindowKeyDown = this.handleWindowKeyDown.bind(this)
+        this.handleWindowKeyUp = this.handleWindowKeyUp.bind(this)
+        this.handleWindowBlur = this.handleWindowBlur.bind(this)
     }
 
     componentDidMount() {
@@ -52,6 +59,74 @@ export default class Canvas extends Component {
         this.ctx = this.$canvas.getContext('2d')
         this.initDraw()
         this.$canvas.focus()
+
+        window.addEventListener('keydown', this.handleWindowKeyDown)
+        window.addEventListener('keyup', this.handleWindowKeyUp)
+        window.addEventListener('blur', this.handleWindowBlur)
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('keydown', this.handleWindowKeyDown)
+        window.removeEventListener('keyup', this.handleWindowKeyUp)
+        window.removeEventListener('blur', this.handleWindowBlur)
+        window.removeEventListener('mousemove', this.handleWindowMouseMove)
+        window.removeEventListener('mouseup', this.handleWindowMouseUp)
+    }
+
+    notifyPanState() {
+        if (typeof this.props.onPanStateChange === 'function') {
+            this.props.onPanStateChange({
+                spacePressed: this.spacePressed,
+                grabbing: this.mouseState.grab && (this.mouseState.panningWithSpace || this.mouseState.moved)
+            })
+        }
+    }
+
+    clearHoverPreview() {
+        if (this.mouseState.drawed) {
+            this.resetPoint(this.mouseState.drawed)
+            this.mouseState.drawed = null
+        }
+    }
+
+    isSpaceKey(event) {
+        return event.code === 'Space' || event.key === ' ' || event.keyCode === 32
+    }
+
+    isEditableTarget(target) {
+        if (!target) return false
+        const tag = target.tagName
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable
+    }
+
+    handleWindowKeyDown(event) {
+        if (!this.isSpaceKey(event) || this.isEditableTarget(event.target)) return
+        event.preventDefault()
+        if (!this.spacePressed) {
+            this.spacePressed = true
+            this.clearHoverPreview()
+            this.notifyPanState()
+        }
+    }
+
+    handleWindowKeyUp(event) {
+        if (!this.isSpaceKey(event)) return
+        if (this.spacePressed) {
+            this.spacePressed = false
+            this.notifyPanState()
+        }
+    }
+
+    handleWindowBlur() {
+        const changed = this.spacePressed || this.mouseState.grab
+        this.spacePressed = false
+        this.mouseState.grab = false
+        this.mouseState.panningWithSpace = false
+        window.removeEventListener('mousemove', this.handleWindowMouseMove)
+        window.removeEventListener('mouseup', this.handleWindowMouseUp)
+        if (changed) {
+            this.notifyPanState()
+        }
     }
 
     shouldComponentUpdate(nextProps, nextState) {
@@ -116,69 +191,84 @@ export default class Canvas extends Component {
     }
 
     handleMouseDown(event) {
+        if (event.button !== 0) return
         const position = this.getEventPosition(event)
         this.mouseState.grabPosition = position
         this.mouseState.grab = true
         this.mouseState.moved = false
+        this.mouseState.panningWithSpace = this.spacePressed
 
         this.mouseState.moveStartPosition = position
         this.mouseState.scrollLeft = this.$board.scrollLeft
         this.mouseState.scrollTop = this.$board.scrollTop
+
+        if (this.spacePressed) {
+            event.preventDefault()
+            this.clearHoverPreview()
+        }
+
+        window.addEventListener('mousemove', this.handleWindowMouseMove)
+        window.addEventListener('mouseup', this.handleWindowMouseUp)
+        this.notifyPanState()
+    }
+
+    handleWindowMouseMove(event) {
+        if (!this.mouseState.grab) return
+        const position = this.getEventPosition(event)
+        if (position.x !== this.mouseState.grabPosition.x || position.y !== this.mouseState.grabPosition.y) {
+            if (!this.mouseState.moved) {
+                this.mouseState.moved = true
+                this.notifyPanState()
+            }
+        }
+
+        this.clearHoverPreview()
+        this.$board.scrollLeft = this.mouseState.scrollLeft + (this.mouseState.moveStartPosition.x - position.x)
+        this.$board.scrollTop = this.mouseState.scrollTop + (this.mouseState.moveStartPosition.y - position.y)
+    }
+
+    handleWindowMouseUp() {
+        if (!this.mouseState.grab) return
+        this.mouseState.grab = false
+        window.removeEventListener('mousemove', this.handleWindowMouseMove)
+        window.removeEventListener('mouseup', this.handleWindowMouseUp)
+        this.notifyPanState()
     }
 
     handleMouseMove(event) {
-        if (!this.mouseState.grab) {
-            const position = this.getEventRelativePosition(event)
+        if (this.mouseState.grab) return
 
-            const { color, onMove, editable } = this.props
-            const point = {
-                x: Math.floor(position.x / this.state.ratio),
-                y: Math.floor(position.y / this.state.ratio)
-            }
-            onMove(point)
-            if (color && editable) {
-                const drawData = {
-                    ...point,
-                    w: 1,
-                    h: 1,
-                    c: this.props.color
-                }
+        const position = this.getEventRelativePosition(event)
 
-                let needDraw = true
-                if (
-                    this.mouseState.drawed &&
-                    this.mouseState.drawed.x === drawData.x && this.mouseState.drawed.y === drawData.y
-                ) {
-                    needDraw = false
-                }
-                if (needDraw) {
-                    this.mouseState.drawed && this.resetPoint(this.mouseState.drawed)
-                    this.draw(drawData)
-                    this.mouseState.drawed = drawData
-                }
-            } else {
-                if (this.mouseState.drawed) {
-                    this.resetPoint(this.mouseState.drawed)
-                    this.mouseState.drawed = null
-                }
-            }
-
-        } else {
-            const position = this.getEventPosition(event)
-            if (position.x !== this.mouseState.grabPosition.x && position.y !== this.mouseState.grabPosition.y) {
-                this.mouseState.moved = true
-            }
-
-            if (this.mouseState.drawed) {
-                this.resetPoint(this.mouseState.drawed)
-            }
-            this.$board.scrollLeft = this.mouseState.scrollLeft + (this.mouseState.moveStartPosition.x - position.x)
-            this.$board.scrollTop = this.mouseState.scrollTop + (this.mouseState.moveStartPosition.y - position.y)
+        const { color, onMove, editable } = this.props
+        const point = {
+            x: Math.floor(position.x / this.state.ratio),
+            y: Math.floor(position.y / this.state.ratio)
         }
-    }
+        onMove(point)
+        if (color && editable && !this.spacePressed) {
+            const drawData = {
+                ...point,
+                w: 1,
+                h: 1,
+                c: this.props.color
+            }
 
-    handleMouseUp(event) {
-        this.mouseState.grab = false
+            let needDraw = true
+            if (
+                this.mouseState.drawed &&
+                this.mouseState.drawed.x === drawData.x && this.mouseState.drawed.y === drawData.y
+            ) {
+                needDraw = false
+            }
+            if (needDraw) {
+                this.mouseState.drawed && this.resetPoint(this.mouseState.drawed)
+                this.draw(drawData)
+                this.mouseState.drawed = drawData
+            }
+        } else {
+            this.clearHoverPreview()
+        }
     }
 
     handleMouseEnter() {
@@ -186,22 +276,23 @@ export default class Canvas extends Component {
     }
 
     handleMouseOut() {
-        this.mouseState.grab = false
-        if (this.mouseState.drawed) {
-            this.resetPoint(this.mouseState.drawed)
-        }
+        this.clearHoverPreview()
     }
 
     handleClick(event) {
+        if (this.spacePressed || this.mouseState.panningWithSpace || this.mouseState.moved) {
+            this.mouseState.panningWithSpace = false
+            return
+        }
         const { color, editable, onNoColorClick } = this.props
         const position = this.getEventRelativePosition(event)
-        if (!color && !this.mouseState.moved) {
+        if (!color) {
             if (typeof onNoColorClick === 'function') {
                 onNoColorClick()
             }
             return
         }
-        if (color && !this.mouseState.moved && editable) {
+        if (color && editable) {
             // if (this.state.ratio === this.ratio.min) {
             //     const ratio = this.ratio.max
             //     this.setState({
@@ -326,7 +417,6 @@ export default class Canvas extends Component {
                     onWheel={this.handleWheel}
                     onMouseDown={this.handleMouseDown}
                     onMouseMove={this.handleMouseMove}
-                    onMouseUp={this.handleMouseUp}
                     onMouseEnter={this.handleMouseEnter}
                     onMouseOut={this.handleMouseOut}
                     onClick={this.handleClick}

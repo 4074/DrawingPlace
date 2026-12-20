@@ -22,7 +22,7 @@
                     display: inline-flex;
                     align-items: center;
                     gap: 6px;
-                    margin-left: 6px;
+                    margin-left: 2px;
                 }
 
                 .selected-color-swatch {
@@ -40,7 +40,7 @@
                 }
 
                 .selected-color-empty {
-                    margin-left: 6px;
+                    margin-left: 2px;
                     color: $gray_3;
                 }
             }

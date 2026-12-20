@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "webpack serve",
+    "dev": "webpack serve",
     "build": "webpack --env release=true"
   },
   "author": "",
