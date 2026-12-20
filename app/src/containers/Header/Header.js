@@ -3,16 +3,13 @@ import { connect } from 'react-redux'
 import { Link } from 'react-router'
 import { Avatar } from 'components'
 
-import { Dropdown, Menu, Icon } from 'antd'
+import { Dropdown, Menu } from 'antd'
+import { LogoutOutlined } from '@ant-design/icons'
 import { logout } from 'redux/modules/auth'
 
 import './Header.scss'
 
-@connect(
-    state => ({auth: state.auth, routing: state.routing}),
-    {logout}
-)
-export default class Header extends Component {
+class Header extends Component {
 
     handleLogout() {
         this.props.logout()
@@ -24,16 +21,20 @@ export default class Header extends Component {
             username: auth.user.username
         }
 
-        const userMenu = (
-            <Menu className="user-menu">
-                <Menu.Item>
-                    <a onClick={this.handleLogout.bind(this)}><Icon type="logout" /> 退出登录</a>
-                </Menu.Item>
-            </Menu>
-        )
+        const userMenu = {
+            className: 'user-menu',
+            items: [
+                {
+                    key: 'logout',
+                    icon: <LogoutOutlined />,
+                    label: '退出登录',
+                    onClick: this.handleLogout.bind(this)
+                }
+            ]
+        }
 
         return (
-            <Dropdown overlay={userMenu}>
+            <Dropdown menu={userMenu}>
                 <div className="userinfo">
                     <Avatar userinfo={userinfo} />
                 </div>
@@ -45,15 +46,13 @@ export default class Header extends Component {
         const { auth } = this.props
         const modules = (auth.user.modules || []).filter(item => item.showInHeader)
         const currentModule = modules.filter(item => item.href === window.location.pathname).map(item => item.module)
+        const items = modules.map(item => ({
+            key: item.module,
+            label: <Link to={item.href}>{item.name}</Link>
+        }))
 
         return (
-            <Menu className="nav-menu" mode="horizontal" selectedKeys={currentModule}>
-                {modules.map(item =>
-                    <Menu.Item key={item.module}>
-                        <Link to={item.href}>{item.name}</Link>
-                    </Menu.Item>
-                )}
-            </Menu>
+            <Menu className="nav-menu" mode="horizontal" selectedKeys={currentModule} items={items} />
         )
     }
 
@@ -83,7 +82,7 @@ export default class Header extends Component {
         return (
             <div className="header">
                 <div className="container">
-                    <a className="logo" href="/">Place</a>
+                    <div className="logo" href="/">Place</div>
                     { auth.user && auth.user.level && this.renderNavMenu() }
                     {
                         // auth.user && auth.user.level ? this.renderUserInfo() : 
@@ -99,3 +98,8 @@ export default class Header extends Component {
         )
     }
 }
+
+export default connect(
+    state => ({ auth: state.auth }),
+    { logout }
+)(Header)

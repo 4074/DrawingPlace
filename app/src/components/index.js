@@ -1,11 +1,11 @@
 
-export Avatar from './Avatar/Avatar'
+export { default as Avatar } from './Avatar/Avatar'
 
-export Column from './public/Column/Column'
-export CreateButton from './public/CreateButton/CreateButton'
-export SpinCard from './public/SpinCard/SpinCard'
-export Title from './public/Title/Title'
+export { default as Column } from './public/Column/Column'
+export { default as CreateButton } from './public/CreateButton/CreateButton'
+export { default as SpinCard } from './public/SpinCard/SpinCard'
+export { default as Title } from './public/Title/Title'
 
-export LoginForm from './Auth/LoginForm'
+export { default as LoginForm } from './Auth/LoginForm'
 
-export PlaceBoard from './Place/Board'
+export { default as PlaceBoard } from './Place/Board'

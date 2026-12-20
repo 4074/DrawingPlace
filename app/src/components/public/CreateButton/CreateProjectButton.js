@@ -1,5 +1,5 @@
-import React, { Component, PropTypes } from 'react'
-import { Icon, Button } from 'antd'
+import React, { Component } from 'react'
+import { Button } from 'antd'
 import { ProjectSelector, CreateButton } from 'components'
 import './CreateButton.scss'
 

@@ -1,9 +1,6 @@
 import React, { Component } from 'react'
-import {
-    Button
-} from 'antd'
-
-const Group = Button.Group
+import { Button, Space } from 'antd'
+import './ButtonGroup.scss'
 
 export default class ButtonGroup extends Component {
     handleClick(index) {
@@ -13,15 +10,14 @@ export default class ButtonGroup extends Component {
     }
     
     render() {
-        require('./ButtonGroup.scss')
         const { dataSource, active }  = this.props
 
         return (
-            <Group className="button-group">
+            <Space.Compact className="button-group">
                 {dataSource && dataSource.map((item, index) =>
                     <Button key={index} data-index={index} type={active === index ? 'primary' : 'default'} onClick={this.handleClick.bind(this, index)}>{item}</Button>
                 )}
-            </Group>
+            </Space.Compact>
         )
     }
 }

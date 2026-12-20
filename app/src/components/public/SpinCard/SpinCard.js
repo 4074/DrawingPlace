@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
 import classNames from 'classnames'
-import { Spin, Icon, Button } from 'antd'
+import { Spin, Button } from 'antd'
+import { CloseCircleOutlined } from '@ant-design/icons'
 import './SpinCard.scss'
 
 export default class SpinCard extends Component {
@@ -22,7 +23,7 @@ export default class SpinCard extends Component {
                 {
                     error &&
                     <div className="pm-spin-card-error">
-                        <div className="error-message"><Icon type="close-circle-o" /> {errorMessage || '保存失败'}</div>
+                        <div className="error-message"><CloseCircleOutlined /> {errorMessage || '保存失败'}</div>
                         <Button type="primary" className="btn-retry" onClick={this.handleRetry.bind(this)}>重试</Button>
                     </div>
                 }

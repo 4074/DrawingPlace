@@ -1,11 +1,9 @@
-import { createStore as _createStore, applyMiddleware, compose } from 'redux'
+import { legacy_createStore as _createStore, applyMiddleware } from 'redux'
 import createMiddleware from './middleware/clientMiddleware'
-import { routerMiddleware } from 'react-router-redux'
 import reducer from './modules/reducer'
 
-export default function createStore(history, client, socket, data) {
-    const reduxRouterMiddleware = routerMiddleware(history)
-    const middleware = [createMiddleware(client, socket), reduxRouterMiddleware]
+export default function createStore(client, socket, data) {
+    const middleware = [createMiddleware(client, socket)]
 
     const finalCreateStore = applyMiddleware(...middleware)(_createStore)
 

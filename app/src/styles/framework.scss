@@ -1,11 +1,13 @@
-@import './variables.scss';
+@use 'sass:list';
+@forward './variables.scss';
+@use './variables.scss' as *;
 
 @mixin mt($value: 10px) {
     margin-top: $value;
 }
 
 @mixin text-gray($index: 1) {
-    color: nth($gray_3 $gray_4 $gray_6, $index);
+    color: list.nth($gray_3 $gray_4 $gray_6, $index);
 }
 
 @mixin text-black() {

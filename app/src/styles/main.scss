@@ -1,9 +1,12 @@
 
-@import './framework.scss';
-@import './antd-theme.scss';
+@forward './framework.scss';
+@use './framework.scss' as *;
+@use './antd-theme.scss';
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {

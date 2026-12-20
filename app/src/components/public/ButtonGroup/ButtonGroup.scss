@@ -1,4 +1,4 @@
-@import  '../../../styles/framework.scss';
+@use '../../../styles/framework.scss' as *;
 
 .button-group {
     button {

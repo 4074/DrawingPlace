@@ -1,10 +1,9 @@
 import React, { Component } from 'react'
-import { connect } from 'react-redux'
 import Utils from 'utils'
+import './Avatar.scss'
 
 export default class Avatar extends Component {
     render() {
-        require('./Avatar.scss')
         let { avatar, username } = this.props.userinfo || {}
         avatar = Utils.getAvatar(avatar, username)
         return (

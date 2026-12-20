@@ -54,14 +54,11 @@ export default class Canvas extends Component {
         this.$canvas.focus()
     }
 
-    componentWillReceiveProps(nextProps) {
-        // draw the last point
-        if (nextProps.dataSource.length) {
+    shouldComponentUpdate(nextProps, nextState) {
+        if (nextProps.dataSource !== this.props.dataSource && nextProps.dataSource.length) {
             this.draw(nextProps.dataSource[nextProps.dataSource.length - 1], true)
         }
-    }
 
-    shouldComponentUpdate(nextProps, nextState) {
         let should = false
         if (this.state.ratio !== nextState.ratio) {
             this.$canvas.setAttribute('width', this.size.width * nextState.ratio)

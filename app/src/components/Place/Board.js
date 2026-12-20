@@ -74,15 +74,18 @@ export default class Board extends Component {
                         倒计时：<span>{this.state.duration}</span> 秒
                     </div>
                 </div>
-                <Canvas
-                    dataSource={dataSource}
-                    color={color}
-                    onMove={this.handleMove}
-                    onResetColor={() => {this.props.onSelectColor(null)}}
-                    onDraw={this.handleDraw}
-                    onRatio={this.handleRatio}
-                    editable={this.state.editable}
-                />
+                <div style={{cursor: this.state.editable ? 'default' : 'wait'}}>
+                    <Canvas
+                        dataSource={dataSource}
+                        color={color}
+                        onMove={this.handleMove}
+                        onResetColor={() => {this.props.onSelectColor(null)}}
+                        onDraw={this.handleDraw}
+                        onRatio={this.handleRatio}
+                        editable={this.state.editable}
+                        
+                    />
+                </div>
                 
                 <Plate onSelectColor={this.props.onSelectColor} dataSource={colors} />
 

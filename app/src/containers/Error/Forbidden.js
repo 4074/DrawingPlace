@@ -1,7 +1,7 @@
 import React from 'react'
+import './Error.scss'
 
-export default function NotFound() {
-    require('./Error.scss')
+export default function Forbidden() {
     return (
         <div className="container error">
             <h1>403</h1>

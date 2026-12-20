@@ -9,11 +9,7 @@ import { Spin } from 'antd'
 import { PlaceBoard } from 'components'
 import './Place.scss'
 
-@connect(
-    (state) => ({ auth: state.auth, place: state.place }),
-    { load, selectColor, draw, listenDraw, toggleLogin }
-)
-export default class Place extends Component {
+class Place extends Component {
     
     componentDidMount() {
         const { place, load, listenDraw } = this.props
@@ -44,7 +40,7 @@ export default class Place extends Component {
         const { place } = this.props
 
         return (
-            <Spin spinning={place.loading}>
+            <Spin spinning={Boolean(place.loading)}>
                 <div className="place">
                     {
                         isLoaded(place) &&
@@ -62,3 +58,8 @@ export default class Place extends Component {
         )
     }
 }
+
+export default connect(
+    (state) => ({ auth: state.auth, place: state.place }),
+    { load, selectColor, draw, listenDraw, toggleLogin }
+)(Place)

@@ -14,7 +14,9 @@ Requirements:
 
 Clone or Download this repo, and run
 ```
+cd server
 npm install
+npm run build
 npm start
 ```
 
@@ -29,6 +31,8 @@ Run the server and front-end separately on development and release
 
 ```
 // run server with nodemon
+cd server
+npm install
 npm run develop
 npm run build // release
 

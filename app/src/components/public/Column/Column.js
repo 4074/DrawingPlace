@@ -1,10 +1,7 @@
-import React, { Component, PropTypes } from 'react'
+import React, { Component } from 'react'
+import './Column.scss'
 
 export default class Column extends Component {
-    static propTypes = {
-        children: PropTypes.object.isRequired
-    }
-
     render() {
         return (
             <div className="pm-column">
@@ -15,12 +12,7 @@ export default class Column extends Component {
 }
 
 export class ColumnWrap extends Component {
-    static propTypes = {
-        children: PropTypes.array.isRequired
-    }
-
     render() {
-        require('./Column.scss')
         return (
             <div className="pm-column-wrap">
                 {this.props.children}

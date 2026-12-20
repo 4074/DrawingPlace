@@ -1,26 +1,25 @@
 import React, { Component } from 'react'
-import { Route } from 'react-router'
 import { Forbidden } from 'containers'
 
-export default class RoleAuth extends Route {
-    componentWillMount() {
+export default class RoleAuth extends Component {
+    hasPermission() {
         const { location, user } = this.props
-        let hasAuth = true
+        if (!location || !user) return true
+
         const pipelines = [common, summary]
 
         for (const pip of pipelines) {
             const isPass = pip(location.pathname, user)
             if (typeof isPass === 'boolean') {
-                hasAuth = isPass
-                break
+                return isPass
             }
         }
 
-        this.hasAuth = hasAuth
+        return true
     }
-    
+
     render() {
-        return this.hasAuth ? this.props.children : <Forbidden />
+        return this.hasPermission() ? this.props.children : <Forbidden />
     }
 }
 

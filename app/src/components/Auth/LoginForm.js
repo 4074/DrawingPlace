@@ -1,5 +1,6 @@
 import React, { Component } from 'react'
-import { Form, Icon, Input, Button, Checkbox } from 'antd'
+import { Form, Input, Button } from 'antd'
+import { UserOutlined, LockOutlined } from '@ant-design/icons'
 
 import './styles/LoginForm.scss'
 
@@ -11,16 +12,13 @@ class NormalLoginForm extends Component {
         super(props)
 
         this.handleModeChange = this.handleModeChange.bind(this)
-        this.handleSubmit = this.handleSubmit.bind(this)
+        this.handleFinish = this.handleFinish.bind(this)
     }
 
-    handleSubmit = (e) => {
-        e.preventDefault();
-        this.props.form.validateFields((err, values) => {
-            if (!err && typeof this.props.onSubmit === 'function') {
-                this.props.onSubmit(values)
-            }
-        });
+    handleFinish(values) {
+        if (typeof this.props.onSubmit === 'function') {
+            this.props.onSubmit(values)
+        }
     }
 
     handleModeChange() {
@@ -29,32 +27,28 @@ class NormalLoginForm extends Component {
     }
 
     render() {
-        const { mode } = this.props
-        const { getFieldDecorator } = this.props.form;
+        const { mode, loading } = this.props
         return (
-            <Form onSubmit={this.handleSubmit} className="login-form">
-                <FormItem>
-                    {getFieldDecorator('username', {
-                        rules: [{ required: true, message: 'Please input your username!' }],
-                    })(
-                        <Input prefix={<Icon type="user" style={{ fontSize: 13 }} />} placeholder="Username" />
-                        )}
+            <Form onFinish={this.handleFinish} className="login-form">
+                <FormItem
+                    name="username"
+                    rules={[{ required: true, message: 'Please input your username!' }]}
+                >
+                    <Input prefix={<UserOutlined style={{ fontSize: 13 }} />} placeholder="Username" />
                 </FormItem>
-                <FormItem>
-                    {getFieldDecorator('password', {
-                        rules: [{ required: true, message: 'Please input your Password!' }],
-                    })(
-                        <Input prefix={<Icon type="lock" style={{ fontSize: 13 }} />} type="password" placeholder="Password" />
-                        )}
+                <FormItem
+                    name="password"
+                    rules={[{ required: true, message: 'Please input your Password!' }]}
+                >
+                    <Input prefix={<LockOutlined style={{ fontSize: 13 }} />} type="password" placeholder="Password" />
                 </FormItem>
                 {
                     mode === 'signup' &&
-                    <FormItem>
-                        {getFieldDecorator('password_again', {
-                            rules: [{ required: true, message: 'Please input your Password again!' }],
-                        })(
-                            <Input prefix={<Icon type="lock" style={{ fontSize: 13 }} />} type="password" placeholder="Password Again" />
-                            )}
+                    <FormItem
+                        name="password_again"
+                        rules={[{ required: true, message: 'Please input your Password again!' }]}
+                    >
+                        <Input prefix={<LockOutlined style={{ fontSize: 13 }} />} type="password" placeholder="Password Again" />
                     </FormItem>
                 }
                 <FormItem>
@@ -63,15 +57,15 @@ class NormalLoginForm extends Component {
                             mode === 'login' ? '注册帐号？' : '已有帐号，直接登录？'
                         }
                     </a>
-                    <Button type="primary" htmlType="submit" className="login-form-button">
+                    <Button type="primary" htmlType="submit" loading={loading} className="login-form-button">
                         {
                             mode === 'login' ? '登录' : '注册'
                         }
                     </Button>
                 </FormItem>
             </Form>
-        );
+        )
     }
 }
 
-export default Form.create()(NormalLoginForm)
+export default NormalLoginForm

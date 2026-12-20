@@ -8,11 +8,7 @@ import { login, toggleLogin, signup } from 'redux/modules/auth'
 import { LoginForm } from 'components'
 import './Login.scss'
 
-@connect(
-    (state) => ({ auth: state.auth }),
-    { login, toggleLogin, signup }
-)
-export default class Login extends Component {
+class Login extends Component {
 
     state = {
         mode: 'login'
@@ -44,9 +40,10 @@ export default class Login extends Component {
     }
 
     translateErrorMessage(source) {
-        if (source.indexOf('duplicate key')) {
+        if (source && source.indexOf('duplicate key') !== -1) {
             return '用户名已存在'
         }
+        return source
     }
 
     render() {
@@ -64,9 +61,9 @@ export default class Login extends Component {
         return (
             <Modal
                 title={ this.state.mode === 'login' ? '登录' : '注册'}
-                visible={loginVisible}
+                open={loginVisible}
                 width={400}
-                footer={false}
+                footer={null}
                 onCancel={this.handleCancel}
             >
                 <div className="login">
@@ -74,7 +71,7 @@ export default class Login extends Component {
                         {
                             error &&
                             <div className="login-error">
-                                <Alert showIcon={true} type="error" message={this.translateErrorMessage(error.message)} />
+                                <Alert showIcon={true} type="error" title={this.translateErrorMessage(error.message)} />
                             </div>
                         }
                         <LoginForm
@@ -90,3 +87,8 @@ export default class Login extends Component {
         )
     }
 }
+
+export default connect(
+    (state) => ({ auth: state.auth }),
+    { login, toggleLogin, signup }
+)(Login)
