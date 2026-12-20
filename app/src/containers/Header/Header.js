@@ -2,6 +2,7 @@ import React, { Component } from 'react'
 import { connect } from 'react-redux'
 import { Link } from 'react-router'
 import { Avatar } from 'components'
+import { withLocale } from 'i18n'
 
 import { Dropdown, Menu } from 'antd'
 import { LogoutOutlined } from '@ant-design/icons'
@@ -16,7 +17,7 @@ class Header extends Component {
     }
 
     renderUserInfo() {
-        const { auth } = this.props
+        const { auth, t } = this.props
         const userinfo = {
             username: auth.user.username
         }
@@ -27,7 +28,7 @@ class Header extends Component {
                 {
                     key: 'logout',
                     icon: <LogoutOutlined />,
-                    label: '退出登录',
+                    label: t.header.logout,
                     onClick: this.handleLogout.bind(this)
                 }
             ]
@@ -77,7 +78,7 @@ class Header extends Component {
     }
 
     render() {
-        const { auth, onLogin } = this.props
+        const { auth, t, toggleLocale } = this.props
 
         return (
             <div className="header">
@@ -87,12 +88,20 @@ class Header extends Component {
                     {
                         // auth.user && auth.user.level ? this.renderUserInfo() : 
                         // <div className="userinfo">
-                        // <a className="link-login" onClick={onLogin}>登录</a>
+                        // <a className="link-login" onClick={onLogin}>{t.header.login}</a>
                         // </div>
                     }
-                    <a className="header-icon-github" target="_blank" href="https://github.com/4074/DrawingPlace">
+                    <a className="header-icon-github" target="_blank" rel="noreferrer" href="https://github.com/4074/DrawingPlace">
                         {this.renderGithubIcon()}
                     </a>
+                    <button
+                        type="button"
+                        className="header-lang-toggle"
+                        title={t.header.switchLangTitle}
+                        onClick={toggleLocale}
+                    >
+                        {t.header.switchLang}
+                    </button>
                 </div>
             </div>
         )
@@ -102,4 +111,4 @@ class Header extends Component {
 export default connect(
     state => ({ auth: state.auth }),
     { logout }
-)(Header)
+)(withLocale(Header))

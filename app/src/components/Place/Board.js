@@ -1,11 +1,12 @@
 import React, { Component } from 'react'
+import { withLocale } from 'i18n'
 
 import Canvas from './Canvas'
 import Plate from './Plate'
 
 import './styles/Board.scss'
 
-export default class Board extends Component {
+class Board extends Component {
 
     state = {
         location: {
@@ -22,6 +23,7 @@ export default class Board extends Component {
         this.handleMove = this.handleMove.bind(this)
         this.handleRatio = this.handleRatio.bind(this)
         this.handleDraw = this.handleDraw.bind(this)
+        this.handleNoColorClick = this.handleNoColorClick.bind(this)
     }
 
     handleMove(point) {
@@ -34,6 +36,17 @@ export default class Board extends Component {
         this.setState({
             ratio
         })
+    }
+
+    handleNoColorClick() {
+        const { messageApi, t } = this.props
+        if (messageApi) {
+            messageApi.warning({
+                content: t.board.selectColorTip,
+                key: 'select-color-tip',
+                duration: 4
+            })
+        }
     }
 
     handleDraw(params) {
@@ -60,18 +73,29 @@ export default class Board extends Component {
     }
 
     render() {
-        const { dataSource, color, colors } = this.props
+        const { dataSource, color, colors, delay, t } = this.props
         return (
             <div className="place-board-warp">
                 <div className="board-info">
                     <div className="info-ratio">
-                        绘板缩放：X{this.state.ratio}
+                        {t.board.zoom}X{this.state.ratio}
+                    </div>
+                    <div className="info-color">
+                        <span>{t.board.selectedColor}</span>
+                        {color ? (
+                            <span className="selected-color">
+                                <span className="selected-color-swatch" style={{ backgroundColor: color }} />
+                                <span className="selected-color-value">{color.toUpperCase()}</span>
+                            </span>
+                        ) : (
+                            <span className="selected-color-empty">{t.board.noColor}</span>
+                        )}
                     </div>
                     <div className="info-location">
-                        坐标：{ `(${this.state.location.x}, ${this.state.location.y})` }
+                        {t.board.coordinates}{`(${this.state.location.x}, ${this.state.location.y})`}
                     </div>
                     <div className="info-delay">
-                        倒计时：<span>{this.state.duration}</span> 秒
+                        {t.board.countdown}<span>{this.state.duration}</span> {t.board.seconds}
                     </div>
                 </div>
                 <div style={{cursor: this.state.editable ? 'default' : 'wait'}}>
@@ -81,21 +105,23 @@ export default class Board extends Component {
                         onMove={this.handleMove}
                         onResetColor={() => {this.props.onSelectColor(null)}}
                         onDraw={this.handleDraw}
+                        onNoColorClick={this.handleNoColorClick}
                         onRatio={this.handleRatio}
                         editable={this.state.editable}
-                        
                     />
                 </div>
                 
-                <Plate onSelectColor={this.props.onSelectColor} dataSource={colors} />
+                <Plate onSelectColor={this.props.onSelectColor} dataSource={colors} color={color} />
 
                 <div className="place-board-description">
-                    <span>1. 选择颜色后，点击绘板可以画一个点</span>
-                    <span>2. 鼠标滚轮向上为放大绘版(macOS相反)</span>
-                    <span>3. 放大后，按住鼠标左键可拖动绘板</span>
-                    <span>4. 5秒可画一个点，开始玩耍吧～</span>
+                    <span>{t.board.tip1}</span>
+                    <span>{t.board.tip2}</span>
+                    <span>{t.board.tip3}</span>
+                    <span>{t.board.tip4(delay || 5)}</span>
                 </div>
             </div>
         )
     }
 }
+
+export default withLocale(Board)

@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
 import { Form, Input, Button } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
+import { withLocale } from 'i18n'
 
 import './styles/LoginForm.scss'
 
@@ -27,39 +28,39 @@ class NormalLoginForm extends Component {
     }
 
     render() {
-        const { mode, loading } = this.props
+        const { mode, loading, t } = this.props
         return (
             <Form onFinish={this.handleFinish} className="login-form">
                 <FormItem
                     name="username"
-                    rules={[{ required: true, message: 'Please input your username!' }]}
+                    rules={[{ required: true, message: t.auth.usernameRequired }]}
                 >
-                    <Input prefix={<UserOutlined style={{ fontSize: 13 }} />} placeholder="Username" />
+                    <Input prefix={<UserOutlined style={{ fontSize: 13 }} />} placeholder={t.auth.usernamePlaceholder} />
                 </FormItem>
                 <FormItem
                     name="password"
-                    rules={[{ required: true, message: 'Please input your Password!' }]}
+                    rules={[{ required: true, message: t.auth.passwordRequired }]}
                 >
-                    <Input prefix={<LockOutlined style={{ fontSize: 13 }} />} type="password" placeholder="Password" />
+                    <Input prefix={<LockOutlined style={{ fontSize: 13 }} />} type="password" placeholder={t.auth.passwordPlaceholder} />
                 </FormItem>
                 {
                     mode === 'signup' &&
                     <FormItem
                         name="password_again"
-                        rules={[{ required: true, message: 'Please input your Password again!' }]}
+                        rules={[{ required: true, message: t.auth.passwordAgainRequired }]}
                     >
-                        <Input prefix={<LockOutlined style={{ fontSize: 13 }} />} type="password" placeholder="Password Again" />
+                        <Input prefix={<LockOutlined style={{ fontSize: 13 }} />} type="password" placeholder={t.auth.passwordAgainPlaceholder} />
                     </FormItem>
                 }
                 <FormItem>
                     <a className="login-form-forgot" onClick={this.handleModeChange}>
                         {
-                            mode === 'login' ? '注册帐号？' : '已有帐号，直接登录？'
+                            mode === 'login' ? t.auth.switchToSignup : t.auth.switchToLogin
                         }
                     </a>
                     <Button type="primary" htmlType="submit" loading={loading} className="login-form-button">
                         {
-                            mode === 'login' ? '登录' : '注册'
+                            mode === 'login' ? t.auth.loginButton : t.auth.signupButton
                         }
                     </Button>
                 </FormItem>
@@ -68,4 +69,4 @@ class NormalLoginForm extends Component {
     }
 }
 
-export default NormalLoginForm
+export default withLocale(NormalLoginForm)

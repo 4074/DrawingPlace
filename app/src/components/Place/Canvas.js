@@ -193,8 +193,14 @@ export default class Canvas extends Component {
     }
 
     handleClick(event) {
-        const { color, editable } = this.props
+        const { color, editable, onNoColorClick } = this.props
         const position = this.getEventRelativePosition(event)
+        if (!color && !this.mouseState.moved) {
+            if (typeof onNoColorClick === 'function') {
+                onNoColorClick()
+            }
+            return
+        }
         if (color && !this.mouseState.moved && editable) {
             // if (this.state.ratio === this.ratio.min) {
             //     const ratio = this.ratio.max

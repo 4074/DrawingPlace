@@ -1,11 +1,11 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
-import { ConfigProvider } from 'antd'
 
 import createStore from './redux/create'
 import ApiClient from './helpers/ApiClient'
 import SocketClient from './helpers/SocketClient'
+import { LocaleProvider } from './i18n'
 
 import App from './App'
 
@@ -33,11 +33,11 @@ const root = createRoot(dest)
 
 const render = (Component) => {
     root.render(
-        <ConfigProvider theme={antdTheme}>
+        <LocaleProvider theme={antdTheme}>
             <Provider store={store} key="provider">
                 <Component client={client} />
             </Provider>
-        </ConfigProvider>
+        </LocaleProvider>
     )
 }
 

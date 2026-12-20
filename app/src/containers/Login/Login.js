@@ -4,6 +4,7 @@ import { connect } from 'react-redux'
 import { Modal, Alert } from 'antd'
 
 import { login, toggleLogin, signup } from 'redux/modules/auth'
+import { withLocale } from 'i18n'
 
 import { LoginForm } from 'components'
 import './Login.scss'
@@ -40,14 +41,15 @@ class Login extends Component {
     }
 
     translateErrorMessage(source) {
+        const { t } = this.props
         if (source && source.indexOf('duplicate key') !== -1) {
-            return '用户名已存在'
+            return t.auth.duplicateUsername
         }
         return source
     }
 
     render() {
-        const { auth } = this.props
+        const { auth, t } = this.props
         const {
             loginVisible = false,
             logining, signuping,
@@ -60,7 +62,7 @@ class Login extends Component {
 
         return (
             <Modal
-                title={ this.state.mode === 'login' ? '登录' : '注册'}
+                title={this.state.mode === 'login' ? t.auth.loginTitle : t.auth.signupTitle}
                 open={loginVisible}
                 width={400}
                 footer={null}
@@ -91,4 +93,4 @@ class Login extends Component {
 export default connect(
     (state) => ({ auth: state.auth }),
     { login, toggleLogin, signup }
-)(Login)
+)(withLocale(Login))

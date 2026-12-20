@@ -38,15 +38,23 @@ export default class Plate extends Component {
     }
 
     render() {
-        const { dataSource } = this.props
+        const { dataSource, color } = this.props
         return (
             <div className="board-plate">
                 {
-                    dataSource.map(item =>
-                        <div className="plate-item" key={item}>
-                            <div style={{background: '#' + item}} onClick={this.handleClick.bind(this, '#' + item)}></div>
-                        </div>
-                    )
+                    dataSource.map(item => {
+                        const hex = '#' + item
+                        const isSelected = color === hex
+                        return (
+                            <div className={`plate-item${isSelected ? ' active' : ''}`} key={item}>
+                                <div
+                                    style={{ background: hex }}
+                                    title={hex.toUpperCase()}
+                                    onClick={this.handleClick.bind(this, hex)}
+                                />
+                            </div>
+                        )
+                    })
                 }
             </div>
         )
