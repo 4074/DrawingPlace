@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: drawing-place
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm --prefix app ci --include=dev && npm --prefix app run build && npm --prefix server ci --include=dev && npm --prefix server run build
+    startCommand: npm --prefix server start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

@@ -11,6 +11,12 @@ import Socket from './sockets'
 
 const app = express()
 
+app.set('trust proxy', 1)
+
+app.get('/healthz', (req, res) => {
+    res.status(200).send('ok')
+})
+
 app.use(express.static(path.resolve(__dirname, '../../app/build')))
 
 app.use(bodyParser.json())
@@ -30,7 +36,7 @@ app.use('/api', api)
 const server = http.Server(app)
 Socket(server)
 
-server.listen(config.app.port, (err) => {
+server.listen(config.app.port, '0.0.0.0', (err) => {
     if (err) {
         console.error(err)
     } else {

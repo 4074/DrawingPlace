@@ -17,7 +17,7 @@ export default function initSession() {
 
     const sess = {
         name: config.app.name + '-session',
-        secret: config.app.name,
+        secret: config.app.sessionSecret,
         store,
         resave: true,
         saveUninitialized: true,
