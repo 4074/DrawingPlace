@@ -4,13 +4,13 @@ A website for pixel drawing. Similar to Reddit [r/place](https://www.reddit.com/
 
 Everyone drawing on a canvas. It is so cool!
 
-Try it online [https://place.i4074.com](https://place.i4074.com)
+Try it online [https://drawingplace.onrender.com](https://drawingplace.onrender.com)
 
 ## How to use
 
 Requirements:
-- Node.js >= 8.3
-- MongoDB >= 3.2
+- Node.js >= 24
+- MongoDB >= 5.0
 
 Clone or Download this repo, configure `server/.env` (see `server/.env.example`), and run
 ```
