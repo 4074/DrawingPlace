@@ -2,25 +2,6 @@
 export default class Utils {
 
     /**
-     * 获取随机头像
-     * @param {String} source 
-     * @param {String} username 
-     */
-    static getAvatar(source, username = '') {
-        // 有头像直接返回
-        if (source) return source;
-        const imageCount = 36
-        let n = 0
-        for (const s of username.split('')) {
-            n += s.charCodeAt(0)
-        }
-
-        const index = parseInt((n / imageCount * 10000)) % imageCount
-
-        return require('../static/avatar/' + index + '.jpg')
-    }
-
-    /**
      * 判断是否为数字
      * @param {Any} value 
      * @return {Boolean}

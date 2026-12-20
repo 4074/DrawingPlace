@@ -8,8 +8,6 @@ const STORAGE_KEY = 'place-locale'
 const translations = {
     zh: {
         header: {
-            logout: '退出登录',
-            login: '登录',
             switchLang: 'EN',
             switchLangTitle: 'Switch to English'
         },
@@ -26,21 +24,6 @@ const translations = {
             tip4: (delay) => `4. ${delay}秒可画一个点，开始玩耍吧～`,
             selectColorTip: '请先在下方调色板中选择一个颜色'
         },
-        auth: {
-            loginTitle: '登录',
-            signupTitle: '注册',
-            usernamePlaceholder: '用户名',
-            passwordPlaceholder: '密码',
-            passwordAgainPlaceholder: '确认密码',
-            usernameRequired: '请输入用户名！',
-            passwordRequired: '请输入密码！',
-            passwordAgainRequired: '请再次输入密码！',
-            switchToSignup: '注册帐号？',
-            switchToLogin: '已有帐号，直接登录？',
-            loginButton: '登录',
-            signupButton: '注册',
-            duplicateUsername: '用户名已存在'
-        },
         error: {
             notFound: '页面不存在了啦~~',
             forbidden: '您没有该页面权限~~'
@@ -53,8 +36,6 @@ const translations = {
     },
     en: {
         header: {
-            logout: 'Log out',
-            login: 'Log in',
             switchLang: '中文',
             switchLangTitle: '切换到中文'
         },
@@ -70,21 +51,6 @@ const translations = {
             tip3: '3. Drag with the left mouse button to pan when zoomed in',
             tip4: (delay) => `4. Draw one pixel every ${delay}s — have fun!`,
             selectColorTip: 'Please select a color from the palette below first'
-        },
-        auth: {
-            loginTitle: 'Log In',
-            signupTitle: 'Sign Up',
-            usernamePlaceholder: 'Username',
-            passwordPlaceholder: 'Password',
-            passwordAgainPlaceholder: 'Confirm Password',
-            usernameRequired: 'Please input your username!',
-            passwordRequired: 'Please input your password!',
-            passwordAgainRequired: 'Please input your password again!',
-            switchToSignup: 'Create an account?',
-            switchToLogin: 'Already have an account? Log in',
-            loginButton: 'Log In',
-            signupButton: 'Sign Up',
-            duplicateUsername: 'Username already exists'
         },
         error: {
             notFound: 'Page not found~~',

@@ -15,8 +15,7 @@ const mongoUri = explicitUri || `mongodb://${mongoHost}/${mongoName}`
 export default {
     app: {
         name: 'place',
-        port: Number(process.env.PORT) || 5200,
-        sessionSecret: process.env.SESSION_SECRET || 'place'
+        port: Number(process.env.PORT) || 5200
     },
     mongo: {
         uri: mongoUri,

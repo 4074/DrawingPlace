@@ -17,7 +17,6 @@ export default class SocketClient {
     emit(channel, event, params) {
         return new Promise((resolve, reject) => {
             channel.emit(event, {
-                user: window.__store.user,
                 data: {
                     ...params
                 }

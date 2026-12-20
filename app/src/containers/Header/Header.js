@@ -1,61 +1,9 @@
 import React, { Component } from 'react'
-import { connect } from 'react-redux'
-import { Link } from 'react-router'
-import { Avatar } from 'components'
 import { withLocale } from 'i18n'
-
-import { Dropdown, Menu } from 'antd'
-import { LogoutOutlined } from '@ant-design/icons'
-import { logout } from 'redux/modules/auth'
 
 import './Header.scss'
 
 class Header extends Component {
-
-    handleLogout() {
-        this.props.logout()
-    }
-
-    renderUserInfo() {
-        const { auth, t } = this.props
-        const userinfo = {
-            username: auth.user.username
-        }
-
-        const userMenu = {
-            className: 'user-menu',
-            items: [
-                {
-                    key: 'logout',
-                    icon: <LogoutOutlined />,
-                    label: t.header.logout,
-                    onClick: this.handleLogout.bind(this)
-                }
-            ]
-        }
-
-        return (
-            <Dropdown menu={userMenu}>
-                <div className="userinfo">
-                    <Avatar userinfo={userinfo} />
-                </div>
-            </Dropdown>
-        )
-    }
-
-    renderNavMenu() {
-        const { auth } = this.props
-        const modules = (auth.user.modules || []).filter(item => item.showInHeader)
-        const currentModule = modules.filter(item => item.href === window.location.pathname).map(item => item.module)
-        const items = modules.map(item => ({
-            key: item.module,
-            label: <Link to={item.href}>{item.name}</Link>
-        }))
-
-        return (
-            <Menu className="nav-menu" mode="horizontal" selectedKeys={currentModule} items={items} />
-        )
-    }
 
     renderGithubIcon() {
         return (
@@ -78,19 +26,12 @@ class Header extends Component {
     }
 
     render() {
-        const { auth, t, toggleLocale } = this.props
+        const { t, toggleLocale } = this.props
 
         return (
             <div className="header">
                 <div className="container">
                     <div className="logo" href="/">Place</div>
-                    { auth.user && auth.user.level && this.renderNavMenu() }
-                    {
-                        // auth.user && auth.user.level ? this.renderUserInfo() : 
-                        // <div className="userinfo">
-                        // <a className="link-login" onClick={onLogin}>{t.header.login}</a>
-                        // </div>
-                    }
                     <a className="header-icon-github" target="_blank" rel="noreferrer" href="https://github.com/4074/DrawingPlace">
                         {this.renderGithubIcon()}
                     </a>
@@ -108,7 +49,4 @@ class Header extends Component {
     }
 }
 
-export default connect(
-    state => ({ auth: state.auth }),
-    { logout }
-)(withLocale(Header))
+export default withLocale(Header)

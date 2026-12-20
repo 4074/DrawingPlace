@@ -1,9 +1,7 @@
 import React, { Component } from 'react'
 import { connect } from 'react-redux'
 
-import { say } from 'redux/modules/chat'
 import { isLoaded, load, selectColor, draw, listenDraw } from 'redux/modules/place'
-import { isLoaded as isAuthLoaded, toggleLogin } from 'redux/modules/auth'
 
 import { Spin } from 'antd'
 import { PlaceBoard } from 'components'
@@ -24,12 +22,7 @@ class Place extends Component {
     }
 
     handleSelectColor(color) {
-        const { auth, selectColor, toggleLogin } = this.props
-        if (auth.user) {
-            selectColor(color)
-        } else {
-            toggleLogin(true)
-        }
+        this.props.selectColor(color)
     }
 
     handleDraw(params) {
@@ -60,6 +53,6 @@ class Place extends Component {
 }
 
 export default connect(
-    (state) => ({ auth: state.auth, place: state.place }),
-    { load, selectColor, draw, listenDraw, toggleLogin }
+    (state) => ({ place: state.place }),
+    { load, selectColor, draw, listenDraw }
 )(Place)

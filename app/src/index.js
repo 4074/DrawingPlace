@@ -14,8 +14,6 @@ const socket = new SocketClient()
 const dest = document.getElementById('root')
 const store = createStore(client, socket, window.__data)
 
-window.__store = {}
-
 const antdTheme = {
     token: {
         colorPrimary: '#057197',

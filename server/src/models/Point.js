@@ -6,7 +6,6 @@ const schema = new mongoose.Schema({
     w: Number,
     h: Number,
     c: String,
-    user: String,
     create_at: Date,
     update_at: Date
 }, {

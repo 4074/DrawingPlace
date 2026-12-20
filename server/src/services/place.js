@@ -5,24 +5,22 @@ export function findPoints(params = {}) {
 }
 
 export function createAction(params) {
-    const { point, user } = params
+    const { point } = params
     return Action.create({
         point: point,
-        user: user,
         create_at: new Date()
     })
 }
 
 export function savePoint(params) {
-    const { x, y, w, h, c, user } = params
+    const { x, y, w, h, c } = params
     return Point.findOne({
         x, y
     }).then((data) => {
         if (data) {
             data.w = w
-            data.h = h,
-            data.c = c,
-            data.user = user
+            data.h = h
+            data.c = c
             data.update_at = new Date()
             
             return data.save()
@@ -33,7 +31,6 @@ export function savePoint(params) {
                 w,
                 h,
                 c,
-                user: user,
                 create_at: new Date(),
                 update_at: new Date()
             })

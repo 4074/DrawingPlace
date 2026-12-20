@@ -5,7 +5,6 @@ import path from 'path'
 
 import config from './config'
 import './connection'
-import session from './session'
 import api from './api'
 import Socket from './sockets'
 
@@ -21,7 +20,6 @@ app.use(express.static(path.resolve(__dirname, '../../app/build')))
 
 app.use(bodyParser.json())
 app.use(bodyParser.urlencoded({extended: true}))
-app.use(session())
 
 app.use((req, res, next) => {
     if (req.path.indexOf('/api') === 0) {

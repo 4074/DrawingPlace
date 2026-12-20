@@ -7,7 +7,6 @@ import { BrowserRouter, Routes, Route } from 'react-router'
 
 import {
     App,
-    Login,
     Place,
     NotFound
 } from 'containers'
@@ -19,7 +18,6 @@ export default class AppWithRoutes extends Component {
                 <Routes>
                     <Route path="/" element={<App />}>
                         <Route index element={<Place />} />
-                        <Route path="login" element={<Login />} />
                         <Route path="*" element={<NotFound />} />
                     </Route>
                 </Routes>
