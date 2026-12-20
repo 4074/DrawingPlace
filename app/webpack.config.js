@@ -1,6 +1,7 @@
 const path = require('path')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const MinimizerPlugin = require('minimizer-webpack-plugin')
 
 const config = require('./config')
 
@@ -24,7 +25,27 @@ module.exports = function (env) {
                 {
                     test: /\.jsx?$/,
                     include: [path.resolve(__dirname, 'src')],
-                    loader: 'babel-loader'
+                    use: {
+                        loader: 'babel-loader',
+                        options: {
+                            babelrc: false,
+                            presets: [
+                                [
+                                    '@babel/preset-env',
+                                    {
+                                        modules: false
+                                    }
+                                ],
+                                [
+                                    '@babel/preset-react',
+                                    {
+                                        runtime: 'automatic',
+                                        development: isDevelopment
+                                    }
+                                ]
+                            ]
+                        }
+                    }
                 },
                 {
                     test: /\.css$/,
@@ -85,6 +106,11 @@ module.exports = function (env) {
             extensions: ['.js', '.jsx']
         },
         optimization: {
+            minimizer: [
+                new MinimizerPlugin({
+                    minify: MinimizerPlugin.terserMinify
+                })
+            ],
             splitChunks: {
                 cacheGroups: {
                     vendor: {
