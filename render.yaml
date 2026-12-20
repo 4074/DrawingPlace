@@ -12,3 +12,5 @@ services:
         value: production
       - key: MONGODB_URI
         sync: false
+      - key: CHEAT_KEY
+        sync: false

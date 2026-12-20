@@ -1,7 +1,8 @@
 import express from 'express'
 
+import config from '../config'
 import { PlaceService } from '../services'
-import { jsonit } from '../utils'
+import { jsonit, isValidCheatKey } from '../utils'
 
 const router = express.Router()
 
@@ -18,11 +19,14 @@ router.get('/get', (req, res) => {
         'ff9800', 'ff5722', 'b83f27', '795548'
     ]
 
+    const cheat = isValidCheatKey(req.query.key)
+
     PlaceService.findPoints().then(data => {
         const result = {
             colors,
             points: data || [],
-            delay: 2
+            delay: cheat ? 0 : config.app.drawDelay,
+            cheat
         }
         res.json(jsonit(true, result))
     }).catch(err => {

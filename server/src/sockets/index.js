@@ -11,7 +11,8 @@ export default function(server) {
         chat(socket)
     })
 
-    io.of('/socket/place').on('connection', (socket) => {
-        place(socket)
+    const placeNs = io.of('/socket/place')
+    placeNs.on('connection', (socket) => {
+        place(socket, placeNs)
     })
 }

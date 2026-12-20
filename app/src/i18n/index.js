@@ -17,11 +17,13 @@ const translations = {
             selectedColor: '当前颜色：',
             noColor: '未选择',
             countdown: '倒计时：',
+            noCooldown: '无冷却',
+            online: '在线：',
             seconds: '秒',
             tip1: '1. 选择颜色后，点击绘板可以画一个点',
             tip2: '2. 鼠标滚轮向上为放大绘板(macOS相反)',
             tip3: '3. 放大后，按住 Space 或鼠标左键可拖动绘板',
-            tip4: (delay) => `4. ${delay}秒可画一个点，开始玩耍吧～`,
+            tip4: (delay) => delay > 0 ? `4. ${delay}秒可画一个点，开始玩耍吧～` : '4. 无冷却模式已开启，开始玩耍吧～',
             selectColorTip: '请先在下方调色板中选择一个颜色'
         },
         error: {
@@ -45,11 +47,13 @@ const translations = {
             selectedColor: 'Color: ',
             noColor: 'None',
             countdown: 'Cooldown: ',
+            noCooldown: 'Off',
+            online: 'Online: ',
             seconds: 's',
             tip1: '1. Select a color below, then click the board to draw a pixel',
             tip2: '2. Scroll up to zoom in (reversed on macOS)',
             tip3: '3. Hold Space and drag (or left-drag) to pan when zoomed in',
-            tip4: (delay) => `4. Draw one pixel every ${delay}s — have fun!`,
+            tip4: (delay) => delay > 0 ? `4. Draw one pixel every ${delay}s — have fun!` : '4. No-cooldown mode active — have fun!',
             selectColorTip: 'Please select a color from the palette below first'
         },
         error: {

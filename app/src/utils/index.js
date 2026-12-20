@@ -1,6 +1,14 @@
 
 export default class Utils {
 
+    static getCheatKey() {
+        try {
+            return new URLSearchParams(window.location.search).get('key') || ''
+        } catch (e) {
+            return ''
+        }
+    }
+
     /**
      * 判断是否为数字
      * @param {Any} value 

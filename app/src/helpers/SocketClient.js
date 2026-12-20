@@ -1,9 +1,12 @@
 import { io } from 'socket.io-client'
+import Utils from 'utils'
 
 export default class SocketClient {
     constructor() {
+        const key = Utils.getCheatKey()
+        const options = key ? { auth: { key } } : undefined
         this.chat = io('/socket/chat')
-        this.place = io('/socket/place')
+        this.place = io('/socket/place', options)
 
         console.log('connecting')
         this.chat.on('connect', () => {

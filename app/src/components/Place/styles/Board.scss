@@ -46,8 +46,33 @@
             }
 
             &.info-delay {
-                flex: 10;
+                margin-left: auto;
                 text-align: right;
+
+                .cooldown-bypass {
+                    color: #52c41a;
+                    font-weight: 500;
+                }
+            }
+
+            &.info-online {
+                display: inline-flex;
+                align-items: center;
+                margin-left: 20px;
+
+                .online-dot {
+                    display: inline-block;
+                    width: 8px;
+                    height: 8px;
+                    margin-right: 6px;
+                    border-radius: 50%;
+                    background: #52c41a;
+                    box-shadow: 0 0 0 2px rgba(82, 196, 26, 0.2);
+                }
+
+                .online-count {
+                    font-weight: 500;
+                }
             }
         }
     }

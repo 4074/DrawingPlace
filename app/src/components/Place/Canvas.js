@@ -311,7 +311,7 @@ export default class Canvas extends Component {
             if (
                 this.mouseState.drawed &&
                 this.mouseState.drawed.x === point.x &&
-                this.mouseState.drawed.y === point.x
+                this.mouseState.drawed.y === point.y
             ) {
                 this.mouseState.drawed = null
             }

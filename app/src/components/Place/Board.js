@@ -62,6 +62,11 @@ class Board extends Component {
     handleDraw(params) {
         let delay = this.props.delay
 
+        if (!delay || delay <= 0) {
+            this.props.onDraw(params)
+            return
+        }
+
         this.setState({
             editable: false,
             duration: delay
@@ -83,7 +88,7 @@ class Board extends Component {
     }
 
     render() {
-        const { dataSource, color, colors, delay, t } = this.props
+        const { dataSource, color, colors, delay, onlineCount = 0, t } = this.props
         return (
             <div className="place-board-warp">
                 <div className="board-info">
@@ -105,7 +110,17 @@ class Board extends Component {
                         {t.board.coordinates}{`(${this.state.location.x}, ${this.state.location.y})`}
                     </div>
                     <div className="info-delay">
-                        {t.board.countdown}<span>{this.state.duration}</span> {t.board.seconds}
+                        {t.board.countdown}
+                        {delay === 0 ? (
+                            <span className="cooldown-bypass">{t.board.noCooldown}</span>
+                        ) : (
+                            <><span>{this.state.duration}</span> {t.board.seconds}</>
+                        )}
+                    </div>
+                    <div className="info-online">
+                        <span className="online-dot" />
+                        <span>{t.board.online}</span>
+                        <span className="online-count">{onlineCount}</span>
                     </div>
                 </div>
                 <div
@@ -136,7 +151,7 @@ class Board extends Component {
                     <span>{t.board.tip1}</span>
                     <span>{t.board.tip2}</span>
                     <span>{t.board.tip3}</span>
-                    <span>{t.board.tip4(delay || 5)}</span>
+                    <span>{t.board.tip4(typeof delay === 'number' ? delay : 5)}</span>
                 </div>
             </div>
         )
