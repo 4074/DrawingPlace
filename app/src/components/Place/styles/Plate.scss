@@ -2,7 +2,8 @@
 
 .board-plate {
     display: flex;
-    flex-flow: row wrap;
+    flex-flow: row nowrap;
+    align-items: center;
     width: 1240px;
     height: 42px;
     background: #fff;
@@ -13,12 +14,12 @@
     margin: 16px auto 0;
 
     .plate-item {
-        // width: 40px;
         height: 38px;
-        padding: 6px 6.22px;
+        padding: 6px 5px;
         flex: 1;
-        
-        div {
+        min-width: 0;
+
+        .plate-swatch {
             height: 26px;
             border-radius: 4px;
             cursor: pointer;
@@ -30,7 +31,7 @@
         }
 
         &.active {
-            div {
+            .plate-swatch {
                 height: 28px;
                 margin: -1px -1px 0;
                 box-shadow: 0 0 0 2px #fff, 0 0 0 4px $primary_light;
@@ -40,8 +41,47 @@
         }
 
         &:nth-child(2) {
-            div {
+            .plate-swatch {
                 border: solid 1px $gray_5;
+            }
+        }
+
+        &.plate-picker {
+            flex: 0 0 auto;
+            width: 46px;
+            margin-left: 4px;
+            padding: 6px 6px 6px 10px;
+            border-left: 1px solid $gray_6;
+
+            .plate-picker-trigger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: conic-gradient(
+                    from 0deg,
+                    #ff3b30,
+                    #ff9500,
+                    #ffcc00,
+                    #34c759,
+                    #007aff,
+                    #af52de,
+                    #ff3b30
+                );
+                border: 1px solid rgba(0, 0, 0, 0.12);
+
+                .picker-plus {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.9);
+                    color: #333;
+                    font-size: 13px;
+                    font-weight: 700;
+                    line-height: 1;
+                }
             }
         }
     }
