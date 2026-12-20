@@ -12,9 +12,10 @@ Requirements:
 - Node.js >= 8.3
 - MongoDB >= 3.2
 
-Clone or Download this repo, and run
+Clone or Download this repo, configure `server/.env` (see `server/.env.example`), and run
 ```
 cd server
+cp .env.example .env
 npm install
 npm run build
 npm start

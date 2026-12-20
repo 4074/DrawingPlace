@@ -5,10 +5,14 @@ import MongoStore from 'connect-mongo'
 import config from './config'
 
 export default function initSession() {
-    const store = MongoStore.create({
-        clientPromise: mongoose.connection.asPromise().then((conn) => conn.getClient()),
-        dbName: config.mongo.name
-    })
+    const storeOptions = {
+        clientPromise: mongoose.connection.asPromise().then((conn) => conn.getClient())
+    }
+    if (config.mongo.name) {
+        storeOptions.dbName = config.mongo.name
+    }
+
+    const store = MongoStore.create(storeOptions)
     store.collectionP.catch(() => {})
 
     const sess = {
